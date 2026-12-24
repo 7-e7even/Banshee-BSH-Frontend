@@ -1,0 +1,307 @@
+/* ==========================================================================
+   BSH (Banshee) — Auth & Onboarding Views
+   ========================================================================== */
+
+.bsh-auth-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + var(--space-6)) var(--space-5) calc(var(--safe-bottom) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.bsh-auth-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bsh-auth-wordmark {
+  display: block;
+  height: 28px;
+  width: auto;
+  color: var(--bsh-text);
+  margin-bottom: var(--space-2);
+}
+
+.bsh-auth-accent {
+  color: var(--bsh-primary);
+}
+
+.bsh-auth-subtitle {
+  color: var(--bsh-text-muted);
+}
+
+.bsh-auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--bsh-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(var(--bsh-surface-rgb), 0.72);
+}
+
+.bsh-auth-tab {
+  padding: 10px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bsh-text-muted);
+  border-right: 1px solid var(--bsh-border);
+  transition: background-color var(--dur-fast) var(--ease-bsh),
+    color var(--dur-fast) var(--ease-bsh);
+}
+
+.bsh-auth-tab:last-child {
+  border-right: none;
+}
+
+.bsh-auth-tab--active {
+  background: rgba(var(--bsh-primary-rgb), 0.14);
+  color: var(--bsh-primary);
+}
+
+.bsh-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--bsh-border);
+  border-radius: var(--radius-md);
+  background: rgba(var(--bsh-surface-rgb), 0.82);
+}
+
+.bsh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bsh-field__label {
+  color: var(--bsh-text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bsh-field__input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bsh-border);
+  background: var(--bsh-obsidian);
+  color: var(--bsh-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition: border-color var(--dur-fast) var(--ease-bsh);
+}
+
+.bsh-field__input::placeholder {
+  color: var(--bsh-text-dim);
+}
+
+.bsh-field__input:focus {
+  outline: none;
+  border-color: var(--bsh-primary);
+}
+
+.bsh-field__input--mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.bsh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bsh-primary);
+  color: var(--bsh-on-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: opacity var(--dur-fast) var(--ease-bsh),
+    transform var(--dur-fast) var(--ease-bsh);
+}
+
+.bsh-btn-primary:active {
+  transform: scale(0.99);
+}
+
+.bsh-btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.bsh-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bsh-border-strong);
+  background: transparent;
+  color: var(--bsh-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bsh-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bsh-auth-feedback {
+  min-height: 18px;
+  color: #ffb4b4;
+}
+
+.bsh-auth-feedback--ok {
+  color: var(--bsh-primary);
+}
+
+.bsh-auth-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.bsh-auth-link {
+  color: var(--bsh-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+}
+
+.bsh-auth-link:hover {
+  color: var(--bsh-primary);
+}
+
+/* Palette mini-picker inside register form */
+.bsh-palette-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bsh-palette-dot-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 2px;
+  background-clip: content-box;
+  transition: transform var(--dur-fast) var(--ease-bsh),
+    border-color var(--dur-fast) var(--ease-bsh);
+}
+
+.bsh-palette-dot-btn--active {
+  border-color: var(--bsh-text);
+  transform: scale(1.08);
+}
+
+/* Onboarding Acto I -> Acto II */
+.bsh-onboarding-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + var(--space-5)) var(--space-5) calc(var(--safe-bottom) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.bsh-onboarding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bsh-onboarding-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bsh-onboarding-dot {
+  width: 24px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bsh-border);
+  transition: background-color var(--dur-med) var(--ease-bsh),
+    width var(--dur-med) var(--ease-bsh);
+}
+
+.bsh-onboarding-dot--active {
+  width: 40px;
+  background: var(--bsh-primary);
+}
+
+.bsh-onboarding-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.bsh-onboarding-card {
+  width: 100%;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--bsh-border);
+  background: linear-gradient(
+    160deg,
+    rgba(var(--bsh-surface-rgb), 0.94),
+    rgba(var(--bsh-bg-rgb), 0.98)
+  );
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bsh-onboarding-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bsh-onboarding-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--bsh-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bsh-onboarding-bullet {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--bsh-primary);
+  flex-shrink: 0;
+}
+
+.bsh-onboarding-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

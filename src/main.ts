@@ -2,36 +2,46 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/textures.css';
 import './styles/components.css';
+import './styles/auth.css';
 
 import { env } from './config/env.ts';
+import { setUnauthorizedHandler } from './api/client.ts';
 import { applyPalette, getPalette, loadPalettes } from './core/palettes.ts';
+import { store } from './state/store.ts';
 import { createAvatarGlyph } from './components/AvatarGlyph.ts';
 import { createBottomNav, type NavTabId } from './components/BottomNav.ts';
 import { createHeaderQuota } from './components/HeaderQuota.ts';
 import { createTrackCard } from './components/TrackCard.ts';
+import { createLoginView } from './views/LoginView.ts';
+import { createOnboardingView } from './views/OnboardingView.ts';
 
-// Standalone web mode uses obsidian background; native Android shell removes this class
 document.documentElement.classList.add('bsh-opaque-bg');
-applyPalette(1); // Helio Neón (Antonio mockup default)
+applyPalette(1); // Helio Neón default (Antonio mockup)
+
+const texture = document.createElement('div');
+texture.className = 'bsh-texture-layer bsh-texture-grid bsh-texture-grain';
+texture.setAttribute('aria-hidden', 'true');
+document.body.prepend(texture);
 
 const app = document.getElementById('app');
 
-if (app) {
-  app.dataset.apiBase = env.apiBaseUrl;
+let activeCleanup: (() => void) | null = null;
+let renderedViewKey = '';
 
-  // Subtle background texture layer (3%–5% opacity)
-  const texture = document.createElement('div');
-  texture.className = 'bsh-texture-layer bsh-texture-grid bsh-texture-grain';
-  texture.setAttribute('aria-hidden', 'true');
-  document.body.prepend(texture);
+function cleanupActiveView(): void {
+  if (activeCleanup) {
+    activeCleanup();
+    activeCleanup = null;
+  }
+}
 
+function mountHomePreview(container: HTMLElement): void {
   const resetsAt = Date.now() + (8 * 3600 + 12 * 60 + 47) * 1000;
   const header = createHeaderQuota({ remainingChips: 2, maxChips: 3, resetsAt });
 
   const main = document.createElement('main');
   main.className = 'bsh-preview-shell';
 
-  // Hero heading matching Antonio's mockup
   const hero = document.createElement('section');
   hero.className = 'bsh-preview-hero';
   hero.innerHTML = `
@@ -42,7 +52,6 @@ if (app) {
   `;
   main.appendChild(hero);
 
-  // Reference palette switcher (Antonio's 5 base themes)
   const paletteLabel = document.createElement('div');
   paletteLabel.className = 'bsh-section-label text-mono';
   paletteLabel.textContent = 'Paletas Base';
@@ -71,7 +80,6 @@ if (app) {
   }
   main.appendChild(paletteStrip);
 
-  // TrackCard showcase
   const indieLabel = document.createElement('div');
   indieLabel.className = 'bsh-section-label text-mono';
   indieLabel.textContent = 'Exclusivos BSH / Bandas Locales';
@@ -118,7 +126,6 @@ if (app) {
   );
   main.appendChild(cards);
 
-  // Zero-bitmap AvatarGlyph showcase
   const avatarLabel = document.createElement('div');
   avatarLabel.className = 'bsh-section-label text-mono';
   avatarLabel.textContent = 'Identidades Sin Fotos';
@@ -147,7 +154,55 @@ if (app) {
     },
   });
 
-  app.replaceChildren(header.element, main, bottomNav.element);
+  container.replaceChildren(header.element, main, bottomNav.element);
+  activeCleanup = () => header.destroy();
 }
+
+function renderApp(): void {
+  if (!app) {
+    return;
+  }
+  app.dataset.apiBase = env.apiBaseUrl;
+  const state = store.getState();
+
+  const viewKey = state.activeView;
+  if (viewKey === renderedViewKey) {
+    return;
+  }
+  renderedViewKey = viewKey;
+  cleanupActiveView();
+
+  if (state.activeView === 'login') {
+    const loginView = createLoginView({
+      onAuthenticated: () => {
+        if (!store.getState().onboardingSeen) {
+          store.setActiveView('onboarding');
+        } else {
+          store.setActiveView('home');
+        }
+      },
+    });
+    app.replaceChildren(loginView.element);
+    activeCleanup = () => loginView.destroy();
+    return;
+  }
+
+  if (state.activeView === 'onboarding') {
+    const onboardingEl = createOnboardingView({
+      onComplete: () => store.markOnboardingSeen(),
+    });
+    app.replaceChildren(onboardingEl);
+    return;
+  }
+
+  mountHomePreview(app);
+}
+
+setUnauthorizedHandler(() => {
+  store.clearSession();
+});
+
+store.subscribe(renderApp);
+renderApp();
 
 void loadPalettes(env.apiBaseUrl);
