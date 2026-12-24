@@ -4,10 +4,12 @@ import './styles/textures.css';
 import './styles/components.css';
 import './styles/auth.css';
 import './styles/views.css';
+import './styles/player.css';
 
 import { env } from './config/env.ts';
 import { setUnauthorizedHandler } from './api/client.ts';
 import { ingestFromDeezer, type IngestJob } from './api/ingest.ts';
+import { recordPlayTick } from './api/playback.ts';
 import { createBottomNav, type NavTabId } from './components/BottomNav.ts';
 import { triggerHaptic } from './core/haptics.ts';
 import { applyPalette, loadPalettes } from './core/palettes.ts';
@@ -17,6 +19,7 @@ import { createHomeView } from './views/HomeView.ts';
 import { createIndiePortalView } from './views/IndiePortalView.ts';
 import { createLoginView } from './views/LoginView.ts';
 import { createOnboardingView } from './views/OnboardingView.ts';
+import { createPlayerView } from './views/PlayerView.ts';
 import { createProfileView } from './views/ProfileView.ts';
 import { createQueueView } from './views/QueueView.ts';
 import { createSearchView } from './views/SearchView.ts';
@@ -48,6 +51,16 @@ function setTextureMode(mode: 'grid' | 'brutal' | 'animal'): void {
   texture.className = `bsh-texture-layer bsh-texture-${mode} bsh-texture-grain`;
 }
 
+function getFallbackTrack(): TrackSummary | null {
+  return (
+    selectedTrack ??
+    store.getState().currentTrack ??
+    store.getState().homeSnapshot?.exclusives[0] ??
+    store.getState().homeSnapshot?.trending[0] ??
+    null
+  );
+}
+
 function mountWithBottomNav(
   container: HTMLElement,
   content: HTMLElement,
@@ -62,14 +75,11 @@ function mountWithBottomNav(
       const map: Record<NavTabId, AppViewId> = {
         home: 'home',
         search: 'search',
-        player: 'detail',
+        player: 'player',
         profile: 'profile',
       };
-      if (tab === 'player' && !selectedTrack) {
-        selectedTrack =
-          store.getState().currentTrack ??
-          store.getState().homeSnapshot?.exclusives[0] ??
-          null;
+      if (tab === 'player') {
+        selectedTrack = getFallbackTrack();
       }
       store.setActiveView(map[tab]);
     },
@@ -88,7 +98,7 @@ function openTrackDetail(track: TrackSummary): void {
 function playTrack(track: TrackSummary): void {
   selectedTrack = track;
   store.setCurrentTrack(track, 'playing');
-  store.setActiveView('detail');
+  store.setActiveView('player');
 }
 
 function renderApp(): void {
@@ -159,6 +169,20 @@ function renderApp(): void {
     });
     mountWithBottomNav(app, queueView.element, 'home', () => queueView.destroy());
     return;
+  }
+
+  if (state.activeView === 'player') {
+    const activeTrack = getFallbackTrack();
+    if (activeTrack) {
+      const playerView = createPlayerView({
+        track: activeTrack,
+        onBack: () => store.setActiveView('home'),
+        onOpenDetail: openTrackDetail,
+        onPlayTick: (track, deltaMs) => recordPlayTick(track, deltaMs),
+      });
+      mountWithBottomNav(app, playerView.element, 'player', () => playerView.destroy());
+      return;
+    }
   }
 
   if (state.activeView === 'detail' && selectedTrack) {
