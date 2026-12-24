@@ -1,0 +1,76 @@
+/* ==========================================================================
+   BSH (Banshee) — Subtle Brutalist, Grid & Abstract Animal Print Textures
+   Opacity kept strictly between 3% and 5% so UI readability stays crisp.
+   ========================================================================== */
+
+.bsh-texture-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fine technical coordinate grid (3.5% opacity) */
+.bsh-texture-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Brutalist diagonal micro-hatch (3% opacity) */
+.bsh-texture-brutal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--bsh-primary-rgb), 0.03) 0px,
+    rgba(var(--bsh-primary-rgb), 0.03) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Abstract organic / animal-print cellular spots (4% opacity) */
+.bsh-texture-animal {
+  background-image:
+    radial-gradient(ellipse 18px 11px at 20% 30%, rgba(255, 255, 255, 0.04) 40%, transparent 45%),
+    radial-gradient(ellipse 14px 20px at 72% 18%, rgba(var(--bsh-accent-rgb), 0.045) 38%, transparent 44%),
+    radial-gradient(ellipse 22px 12px at 44% 76%, rgba(var(--bsh-primary-rgb), 0.04) 36%, transparent 42%),
+    radial-gradient(ellipse 12px 15px at 86% 68%, rgba(255, 255, 255, 0.035) 40%, transparent 45%);
+  background-size: 160px 140px;
+}
+
+/* Fine tactile SVG film grain overlay (4% opacity) */
+.bsh-texture-grain {
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Card crosshair corner marks */
+.bsh-crosshair {
+  position: relative;
+}
+
+.bsh-crosshair::before,
+.bsh-crosshair::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+}
+
+.bsh-crosshair::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.bsh-crosshair::after {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   BSH (Banshee) — Design Tokens
+   Referente visual: Antonio Leal (LazZarus Development House)
+   ========================================================================== */
+
+:root {
+  /* Base Obsidian & Structural Neutrals */
+  --bsh-obsidian: #07080a;
+  --bsh-border: #1f242c;
+  --bsh-border-subtle: rgba(255, 255, 255, 0.08);
+  --bsh-border-strong: rgba(255, 255, 255, 0.16);
+  --bsh-text: #eeeeee;
+  --bsh-text-ivory: #e8e5df;
+  --bsh-text-muted: #818894;
+  --bsh-text-dim: #555c68;
+  --bsh-danger: #ff5b5b;
+  --bsh-success: #b5f34d;
+
+  /* Dynamic Palette Roles (mutated at runtime by applyPalette(paletteId)) */
+  /* Default: Helio Neón (Theme 02 — mockup principal de Antonio) */
+  --bsh-bg: #07080a;
+  --bsh-surface: #12151b;
+  --bsh-surface-elevated: #171b22;
+  --bsh-primary: #b5f34d;
+  --bsh-accent: #7928e8;
+
+  /* RGB triplets for alpha compositing */
+  --bsh-bg-rgb: 7, 8, 10;
+  --bsh-surface-rgb: 18, 21, 27;
+  --bsh-primary-rgb: 181, 243, 77;
+  --bsh-accent-rgb: 121, 40, 232;
+
+  /* Derived dynamic contrast helpers */
+  --bsh-on-primary: #07080a;
+  --bsh-primary-soft: rgba(var(--bsh-primary-rgb), 0.14);
+  --bsh-accent-soft: rgba(var(--bsh-accent-rgb), 0.16);
+
+  /* Named Antonio Reference Themes */
+  --bsh-mono-bg: #07080a;
+  --bsh-mono-surface: #1f242c;
+  --bsh-mono-primary: #818894;
+  --bsh-mono-accent: #eeeeee;
+
+  --bsh-helio-primary: #b5f34d;
+  --bsh-helio-accent: #7928e8;
+
+  --bsh-cobalt-primary: #426bff;
+  --bsh-cobalt-accent: #56c8df;
+
+  --bsh-sepia-primary: #c58b65;
+  --bsh-sepia-accent: #82624e;
+
+  --bsh-coral-primary: #ff7950;
+  --bsh-coral-accent: #9985dc;
+  --bsh-coral-steel: #829fa7;
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typography Scale (PDF Página 5) */
+  --text-display-size: 32px;
+  --text-display-line: 40px;
+  --text-display-weight: 600;
+
+  --text-h2-size: 24px;
+  --text-h2-line: 32px;
+  --text-h2-weight: 600;
+
+  --text-h3-size: 18px;
+  --text-h3-line: 24px;
+  --text-h3-weight: 500;
+
+  --text-body-size: 14px;
+  --text-body-line: 20px;
+  --text-body-weight: 400;
+
+  --text-label-size: 12px;
+  --text-label-line: 16px;
+  --text-label-weight: 500;
+
+  --text-mono-size: 11px;
+  --text-mono-line: 16px;
+  --text-mono-weight: 400;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Layout Safe Dimensions */
+  --header-height: 60px;
+  --bottom-nav-height: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Motion */
+  --ease-bsh: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+}
